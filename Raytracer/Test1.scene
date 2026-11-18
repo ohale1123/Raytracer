@@ -1,0 +1,178 @@
+sceneNode: {
+ transform: {
+  position: (0, 0, 0)
+  rotation: (0, 0, 0)
+  scale: (1, 1, 1)
+ }
+ childNodes: {
+  mesh: {
+   transform: {
+    position: (-1, 0, 0)
+    rotation: (0, 0, 0)
+    scale: (0.05, 1, 1)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/Cube.obj"
+   material: {
+    colour: (0, 0, 1)
+    emissiveColour: (1, 1, 1)
+    specularColour: (0, 0.0882354, 1)
+    luminosity: 0.000000
+    roughness: 0.050000
+    specularProbability: 1.000000
+   }
+   bvhDepth: 1
+   childNodes: {
+   }
+  }
+  mesh: {
+   transform: {
+    position: (1, 0, 0)
+    rotation: (0, 0, 0)
+    scale: (0.05, 1, 1)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/Cube.obj"
+   material: {
+    colour: (1, 0, 0)
+    emissiveColour: (1, 1, 1)
+    specularColour: (1, 0, 0)
+    luminosity: 0.000000
+    roughness: 0.050000
+    specularProbability: 1.000000
+   }
+   bvhDepth: 1
+   childNodes: {
+   }
+  }
+  mesh: {
+   transform: {
+    position: (0, 1, 0)
+    rotation: (0, 0, 0)
+    scale: (1, 0.05, 1)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/Cube.obj"
+   material: {
+    colour: (1, 1, 1)
+    emissiveColour: (1, 1, 1)
+    specularColour: (0, 0, 0)
+    luminosity: 0.000000
+    roughness: 1.000000
+    specularProbability: 0.000000
+   }
+   bvhDepth: 1
+   childNodes: {
+   }
+  }
+  mesh: {
+   transform: {
+    position: (0, -1, 0)
+    rotation: (0, 0, 0)
+    scale: (1, 0.05, 1)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/Cube.obj"
+   material: {
+    colour: (1, 1, 1)
+    emissiveColour: (1, 1, 1)
+    specularColour: (0, 0, 0)
+    luminosity: 0.000000
+    roughness: 1.000000
+    specularProbability: 0.000000
+   }
+   bvhDepth: 1
+   childNodes: {
+   }
+  }
+  mesh: {
+   transform: {
+    position: (0, 0, 1)
+    rotation: (0, 0, 0)
+    scale: (1, 1, 0.05)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/Cube.obj"
+   material: {
+    colour: (0.705, 1, 0)
+    emissiveColour: (1, 1, 1)
+    specularColour: (0.764706, 1, 0)
+    luminosity: 0.000000
+    roughness: 0.050000
+    specularProbability: 1.000000
+   }
+   bvhDepth: 1
+   childNodes: {
+   }
+  }
+  mesh: {
+   transform: {
+    position: (0, 0.9, 0)
+    rotation: (0, 0, 0)
+    scale: (0.7, 0.1, 0.7)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/Cube.obj"
+   material: {
+    colour: (1, 1, 1)
+    emissiveColour: (1, 1, 1)
+    specularColour: (0, 0, 0)
+    luminosity: 3.000000
+    roughness: 1.000000
+    specularProbability: 0.000000
+   }
+   bvhDepth: 1
+   childNodes: {
+   }
+  }
+  sphere: {
+   transform: {
+    position: (0.7, -0.7, -0.4)
+    rotation: (0, 0, 0)
+    scale: (1, 1, 1)
+   }
+   radius: 0.300000
+   material: {
+    colour: (1, 1, 1)
+    emissiveColour: (1, 1, 1)
+    specularColour: (0, 0, 0)
+    luminosity: 0.000000
+    roughness: 0.000000
+    specularProbability: 0.000000
+   }
+   childNodes: {
+   }
+  }
+  sphere: {
+   transform: {
+    position: (-0.7, -0.7, -0.8)
+    rotation: (0, 0, 0)
+    scale: (1, 1, 1)
+   }
+   radius: 0.250000
+   material: {
+    colour: (0, 1, 0.941)
+    emissiveColour: (0, 1, 0.941)
+    specularColour: (0, 0, 0)
+    luminosity: 1.000000
+    roughness: 1.000000
+    specularProbability: 0.000000
+   }
+   childNodes: {
+   }
+  }
+  mesh: {
+   transform: {
+    position: (0, -0.325, 0)
+    rotation: (60, 0, 0)
+    scale: (2.2, 2.2, 2.2)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/Dragon.obj"
+   material: {
+    colour: (1, 0.796, 0)
+    emissiveColour: (1, 1, 1)
+    specularColour: (0.985294, 0.898356, 0)
+    luminosity: 0.000000
+    roughness: 0.400000
+    specularProbability: 0.800000
+   }
+   bvhDepth: 32
+   childNodes: {
+   }
+  }
+ }
+}

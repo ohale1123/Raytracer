@@ -1,0 +1,486 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		551E264D30AD3A5400420800 /* imgui_demo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 551E263830AD3A5400420800 /* imgui_demo.cpp */; };
+		551E265430AD3A5400420800 /* imgui_stdlib.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 551E263C30AD3A5400420800 /* imgui_stdlib.cpp */; };
+		551E265D30AD3A5400420800 /* imgui.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 551E263730AD3A5400420800 /* imgui.cpp */; };
+		551E266130AD3A5400420800 /* imgui_widgets.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 551E263E30AD3A5400420800 /* imgui_widgets.cpp */; };
+		551E266430AD3A5400420800 /* imgui_tables.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 551E263D30AD3A5400420800 /* imgui_tables.cpp */; };
+		551E266B30AD3A5400420800 /* imgui_impl_vulkan.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 551E256530AD3A5400420800 /* imgui_impl_vulkan.cpp */; };
+		551E268730AD3A5400420800 /* imgui_draw.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 551E263930AD3A5400420800 /* imgui_draw.cpp */; };
+		551E269530AD3B9C00420800 /* imgui_impl_glfw.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 551E269430AD3B9C00420800 /* imgui_impl_glfw.cpp */; };
+		551E269830AD3D3400420800 /* libglfw.3.4.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 551E269730AD3D3400420800 /* libglfw.3.4.dylib */; };
+		551E269D30AD4C7400420800 /* libvulkan.1.3.283.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 551E269B30AD434800420800 /* libvulkan.1.3.283.dylib */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		553D447B30AD302D0065E44B /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = /usr/share/man/man1/;
+			dstSubfolderSpec = 0;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		551E253F30AD3A5400420800 /* generate_spv.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = generate_spv.sh; sourceTree = "<group>"; };
+		551E254030AD3A5400420800 /* glsl_shader.frag */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; path = glsl_shader.frag; sourceTree = "<group>"; };
+		551E254130AD3A5400420800 /* glsl_shader.vert */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; path = glsl_shader.vert; sourceTree = "<group>"; };
+		551E256430AD3A5400420800 /* imgui_impl_vulkan.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imgui_impl_vulkan.h; sourceTree = "<group>"; };
+		551E256530AD3A5400420800 /* imgui_impl_vulkan.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = imgui_impl_vulkan.cpp; sourceTree = "<group>"; };
+		551E261E30AD3A5400420800 /* README.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = README.txt; sourceTree = "<group>"; };
+		551E262030AD3A5400420800 /* imgui.gdb */ = {isa = PBXFileReference; lastKnownFileType = text; path = imgui.gdb; sourceTree = "<group>"; };
+		551E262130AD3A5400420800 /* imgui.natstepfilter */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = imgui.natstepfilter; sourceTree = "<group>"; };
+		551E262230AD3A5400420800 /* imgui.natvis */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = imgui.natvis; sourceTree = "<group>"; };
+		551E262330AD3A5400420800 /* README.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = README.txt; sourceTree = "<group>"; };
+		551E262630AD3A5400420800 /* Cousine-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Cousine-Regular.ttf"; sourceTree = "<group>"; };
+		551E262730AD3A5400420800 /* DroidSans.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DroidSans.ttf; sourceTree = "<group>"; };
+		551E262830AD3A5400420800 /* Karla-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Karla-Regular.ttf"; sourceTree = "<group>"; };
+		551E262930AD3A5400420800 /* ProggyClean.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ProggyClean.ttf; sourceTree = "<group>"; };
+		551E262A30AD3A5400420800 /* ProggyTiny.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ProggyTiny.ttf; sourceTree = "<group>"; };
+		551E262B30AD3A5400420800 /* Roboto-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Roboto-Medium.ttf"; sourceTree = "<group>"; };
+		551E263130AD3A5400420800 /* imgui_single_file.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imgui_single_file.h; sourceTree = "<group>"; };
+		551E263330AD3A5400420800 /* README.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = README.txt; sourceTree = "<group>"; };
+		551E263530AD3A5400420800 /* imconfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imconfig.h; sourceTree = "<group>"; };
+		551E263630AD3A5400420800 /* imgui.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imgui.h; sourceTree = "<group>"; };
+		551E263730AD3A5400420800 /* imgui.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = imgui.cpp; sourceTree = "<group>"; };
+		551E263830AD3A5400420800 /* imgui_demo.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = imgui_demo.cpp; sourceTree = "<group>"; };
+		551E263930AD3A5400420800 /* imgui_draw.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = imgui_draw.cpp; sourceTree = "<group>"; };
+		551E263A30AD3A5400420800 /* imgui_internal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imgui_internal.h; sourceTree = "<group>"; };
+		551E263B30AD3A5400420800 /* imgui_stdlib.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imgui_stdlib.h; sourceTree = "<group>"; };
+		551E263C30AD3A5400420800 /* imgui_stdlib.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = imgui_stdlib.cpp; sourceTree = "<group>"; };
+		551E263D30AD3A5400420800 /* imgui_tables.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = imgui_tables.cpp; sourceTree = "<group>"; };
+		551E263E30AD3A5400420800 /* imgui_widgets.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = imgui_widgets.cpp; sourceTree = "<group>"; };
+		551E263F30AD3A5400420800 /* imstb_rectpack.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imstb_rectpack.h; sourceTree = "<group>"; };
+		551E264030AD3A5400420800 /* imstb_textedit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imstb_textedit.h; sourceTree = "<group>"; };
+		551E264130AD3A5400420800 /* imstb_truetype.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = imstb_truetype.h; sourceTree = "<group>"; };
+		551E264230AD3A5400420800 /* LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE.txt; sourceTree = "<group>"; };
+		551E269330AD3B9C00420800 /* imgui_impl_glfw.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = imgui_impl_glfw.h; path = /Users/olliehale/Imgui/backends/imgui_impl_glfw.h; sourceTree = "<absolute>"; };
+		551E269430AD3B9C00420800 /* imgui_impl_glfw.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui_impl_glfw.cpp; path = /Users/olliehale/Imgui/backends/imgui_impl_glfw.cpp; sourceTree = "<absolute>"; };
+		551E269730AD3D3400420800 /* libglfw.3.4.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libglfw.3.4.dylib; path = ../../../../../opt/homebrew/Cellar/glfw/3.4/lib/libglfw.3.4.dylib; sourceTree = "<group>"; };
+		551E269930AD3DB800420800 /* libvulkan.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libvulkan.dylib; path = ../../../VulkanSDK/1.3.283.0/macOS/lib/libvulkan.dylib; sourceTree = "<group>"; };
+		551E269B30AD434800420800 /* libvulkan.1.3.283.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libvulkan.1.3.283.dylib; path = ../../../VulkanSDK/1.3.283.0/macOS/lib/libvulkan.1.3.283.dylib; sourceTree = "<group>"; };
+		551E269E30AD4CA700420800 /* libMoltenVK.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libMoltenVK.dylib; path = ../../../VulkanSDK/1.3.283.0/macOS/lib/libMoltenVK.dylib; sourceTree = "<group>"; };
+		553D447D30AD302D0065E44B /* Raytracer */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = Raytracer; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		553D447F30AD302D0065E44B /* Raytracer */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Raytracer;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		553D447A30AD302D0065E44B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				551E269D30AD4C7400420800 /* libvulkan.1.3.283.dylib in Frameworks */,
+				551E269830AD3D3400420800 /* libglfw.3.4.dylib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		551E254230AD3A5400420800 /* vulkan */ = {
+			isa = PBXGroup;
+			children = (
+				551E253F30AD3A5400420800 /* generate_spv.sh */,
+				551E254030AD3A5400420800 /* glsl_shader.frag */,
+				551E254130AD3A5400420800 /* glsl_shader.vert */,
+			);
+			path = vulkan;
+			sourceTree = "<group>";
+		};
+		551E256A30AD3A5400420800 /* backends */ = {
+			isa = PBXGroup;
+			children = (
+				551E254230AD3A5400420800 /* vulkan */,
+				551E269330AD3B9C00420800 /* imgui_impl_glfw.h */,
+				551E269430AD3B9C00420800 /* imgui_impl_glfw.cpp */,
+				551E256430AD3A5400420800 /* imgui_impl_vulkan.h */,
+				551E256530AD3A5400420800 /* imgui_impl_vulkan.cpp */,
+			);
+			path = backends;
+			sourceTree = "<group>";
+		};
+		551E261F30AD3A5400420800 /* cpp */ = {
+			isa = PBXGroup;
+			children = (
+				551E261E30AD3A5400420800 /* README.txt */,
+			);
+			path = cpp;
+			sourceTree = "<group>";
+		};
+		551E262430AD3A5400420800 /* debuggers */ = {
+			isa = PBXGroup;
+			children = (
+				551E262030AD3A5400420800 /* imgui.gdb */,
+				551E262130AD3A5400420800 /* imgui.natstepfilter */,
+				551E262230AD3A5400420800 /* imgui.natvis */,
+				551E262330AD3A5400420800 /* README.txt */,
+			);
+			path = debuggers;
+			sourceTree = "<group>";
+		};
+		551E262C30AD3A5400420800 /* fonts */ = {
+			isa = PBXGroup;
+			children = (
+				551E262630AD3A5400420800 /* Cousine-Regular.ttf */,
+				551E262730AD3A5400420800 /* DroidSans.ttf */,
+				551E262830AD3A5400420800 /* Karla-Regular.ttf */,
+				551E262930AD3A5400420800 /* ProggyClean.ttf */,
+				551E262A30AD3A5400420800 /* ProggyTiny.ttf */,
+				551E262B30AD3A5400420800 /* Roboto-Medium.ttf */,
+			);
+			path = fonts;
+			sourceTree = "<group>";
+		};
+		551E263230AD3A5400420800 /* single_file */ = {
+			isa = PBXGroup;
+			children = (
+				551E263130AD3A5400420800 /* imgui_single_file.h */,
+			);
+			path = single_file;
+			sourceTree = "<group>";
+		};
+		551E263430AD3A5400420800 /* misc */ = {
+			isa = PBXGroup;
+			children = (
+				551E261F30AD3A5400420800 /* cpp */,
+				551E262430AD3A5400420800 /* debuggers */,
+				551E262C30AD3A5400420800 /* fonts */,
+				551E263230AD3A5400420800 /* single_file */,
+				551E263330AD3A5400420800 /* README.txt */,
+			);
+			path = misc;
+			sourceTree = "<group>";
+		};
+		551E264330AD3A5400420800 /* Imgui */ = {
+			isa = PBXGroup;
+			children = (
+				551E256A30AD3A5400420800 /* backends */,
+				551E263430AD3A5400420800 /* misc */,
+				551E263530AD3A5400420800 /* imconfig.h */,
+				551E263630AD3A5400420800 /* imgui.h */,
+				551E263730AD3A5400420800 /* imgui.cpp */,
+				551E263830AD3A5400420800 /* imgui_demo.cpp */,
+				551E263930AD3A5400420800 /* imgui_draw.cpp */,
+				551E263A30AD3A5400420800 /* imgui_internal.h */,
+				551E263B30AD3A5400420800 /* imgui_stdlib.h */,
+				551E263C30AD3A5400420800 /* imgui_stdlib.cpp */,
+				551E263D30AD3A5400420800 /* imgui_tables.cpp */,
+				551E263E30AD3A5400420800 /* imgui_widgets.cpp */,
+				551E263F30AD3A5400420800 /* imstb_rectpack.h */,
+				551E264030AD3A5400420800 /* imstb_textedit.h */,
+				551E264130AD3A5400420800 /* imstb_truetype.h */,
+				551E264230AD3A5400420800 /* LICENSE.txt */,
+			);
+			name = Imgui;
+			path = /Users/olliehale/Imgui;
+			sourceTree = "<absolute>";
+		};
+		551E269630AD3D3400420800 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				551E269E30AD4CA700420800 /* libMoltenVK.dylib */,
+				551E269B30AD434800420800 /* libvulkan.1.3.283.dylib */,
+				551E269930AD3DB800420800 /* libvulkan.dylib */,
+				551E269730AD3D3400420800 /* libglfw.3.4.dylib */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		553D447430AD302D0065E44B = {
+			isa = PBXGroup;
+			children = (
+				551E264330AD3A5400420800 /* Imgui */,
+				553D447F30AD302D0065E44B /* Raytracer */,
+				551E269630AD3D3400420800 /* Frameworks */,
+				553D447E30AD302D0065E44B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		553D447E30AD302D0065E44B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				553D447D30AD302D0065E44B /* Raytracer */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		553D447C30AD302D0065E44B /* Raytracer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 553D448430AD302D0065E44B /* Build configuration list for PBXNativeTarget "Raytracer" */;
+			buildPhases = (
+				553D447930AD302D0065E44B /* Sources */,
+				553D447A30AD302D0065E44B /* Frameworks */,
+				553D447B30AD302D0065E44B /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				553D447F30AD302D0065E44B /* Raytracer */,
+			);
+			name = Raytracer;
+			packageProductDependencies = (
+			);
+			productName = Raytracer;
+			productReference = 553D447D30AD302D0065E44B /* Raytracer */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		553D447530AD302D0065E44B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					553D447C30AD302D0065E44B = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 553D447830AD302D0065E44B /* Build configuration list for PBXProject "Raytracer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 553D447430AD302D0065E44B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 553D447E30AD302D0065E44B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				553D447C30AD302D0065E44B /* Raytracer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		553D447930AD302D0065E44B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				551E264D30AD3A5400420800 /* imgui_demo.cpp in Sources */,
+				551E265430AD3A5400420800 /* imgui_stdlib.cpp in Sources */,
+				551E265D30AD3A5400420800 /* imgui.cpp in Sources */,
+				551E266130AD3A5400420800 /* imgui_widgets.cpp in Sources */,
+				551E266430AD3A5400420800 /* imgui_tables.cpp in Sources */,
+				551E266B30AD3A5400420800 /* imgui_impl_vulkan.cpp in Sources */,
+				551E268730AD3A5400420800 /* imgui_draw.cpp in Sources */,
+				551E269530AD3B9C00420800 /* imgui_impl_glfw.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		553D448230AD302D0065E44B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		553D448330AD302D0065E44B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		553D448530AD302D0065E44B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"\"DEBUG = 1\"",
+					IMGUI_IMPL_VULKAN_HAS_DYNAMIC_RENDERING,
+					GLFW_INCLUDE_VULKAN,
+				);
+				HEADER_SEARCH_PATHS = (
+					/Users/olliehale/VulkanSDK/1.3.283.0/macOS/include,
+					/Users/olliehale/imgui,
+					/opt/homebrew/Cellar/glfw/3.4/include,
+				);
+				"LD_RUNPATH_SEARCH_PATHS[arch=*]" = /Users/olliehale/VulkanSDK/1.3.283.0/macOS/lib;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					/opt/homebrew/Cellar/glfw/3.4/lib,
+					/Users/olliehale/VulkanSDK/1.3.283.0/macOS/lib,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		553D448630AD302D0065E44B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					IMGUI_IMPL_VULKAN_HAS_DYNAMIC_RENDERING,
+					GLFW_INCLUDE_VULKAN,
+				);
+				HEADER_SEARCH_PATHS = (
+					/Users/olliehale/VulkanSDK/1.3.283.0/macOS/include,
+					/Users/olliehale/imgui,
+					/opt/homebrew/Cellar/glfw/3.4/include,
+				);
+				LD_RUNPATH_SEARCH_PATHS = /Users/olliehale/VulkanSDK/1.3.283.0/macOS/lib;
+				LIBRARY_SEARCH_PATHS = (
+					/opt/homebrew/Cellar/glfw/3.4/lib,
+					/Users/olliehale/VulkanSDK/1.3.283.0/macOS/lib,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		553D447830AD302D0065E44B /* Build configuration list for PBXProject "Raytracer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				553D448230AD302D0065E44B /* Debug */,
+				553D448330AD302D0065E44B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		553D448430AD302D0065E44B /* Build configuration list for PBXNativeTarget "Raytracer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				553D448530AD302D0065E44B /* Debug */,
+				553D448630AD302D0065E44B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 553D447530AD302D0065E44B /* Project object */;
+}

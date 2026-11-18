@@ -1,0 +1,65 @@
+sceneNode: {
+ transform: {
+  position: (0, 1, 0)
+  rotation: (0, 0, 0)
+  scale: (1, 1, 1)
+ }
+ childNodes: {
+  sphere: {
+   transform: {
+    position: (0, 3.2, 0)
+    rotation: (0, 0, 0)
+    scale: (1, 1, 1)
+   }
+   radius: 2.000000
+   material: {
+    colour: (0.857843, 0.775596, 0.458357)
+    emissiveColour: (1, 0.705882, 0)
+    specularColour: (0, 0, 0)
+    luminosity: 2.000000
+    roughness: 0.000000
+    specularProbability: 0.000000
+   }
+   childNodes: {
+   }
+  }
+  mesh: {
+   transform: {
+    position: (0, -1, 0)
+    rotation: (0, 0, 0)
+    scale: (100, 1, 100)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/TexturedPlane.obj"
+   material: {
+    colour: (1, 1, 1)
+    emissiveColour: (0, 0, 0)
+    specularColour: (0, 0, 0)
+    luminosity: 0.000000
+    roughness: 0.000000
+    specularProbability: 0.000000
+   }
+   bvhDepth: 1
+   childNodes: {
+   }
+  }
+  mesh: {
+   transform: {
+    position: (0, 0, 0)
+    rotation: (0, 0, 0)
+    scale: (1, 1, 1)
+   }
+   triangles: "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer/Tests/TexturedMonkey.obj"
+   material: {
+    colour: (0.872549, 0.547482, 0.547482)
+    emissiveColour: (0, 0, 0)
+    specularColour: (1, 1, 1)
+    luminosity: 0.000000
+    roughness: 0.100000
+    specularProbability: 0.400000
+   }
+   bvhDepth: 15
+   childNodes: {
+   }
+  }
+ }
+}

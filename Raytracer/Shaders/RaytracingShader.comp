@@ -1,0 +1,365 @@
+#version 460
+
+#define INF 1.0 / 0.0;
+#define EPSILON 1e-6
+
+#define PI 3.1415926535
+
+#extension GL_EXT_nonuniform_qualifier : enable
+
+layout (local_size_x = 8, local_size_y = 8) in;
+
+struct Material {
+    vec3 colour;
+    vec3 emissiveColour;
+    vec3 specularColour;
+    
+    float luminosity;
+    float roughness;
+    float specularProbability;
+    
+    int textureIndex;
+};
+
+struct Triangle {
+    vec2 uvA;
+    vec2 uvB;
+    vec2 uvC;
+    
+    vec3 a;
+    vec3 b;
+    vec3 c;
+    
+    vec3 normalA;
+    vec3 normalB;
+    vec3 normalC;
+};
+
+struct BVHNode {
+    uint index;
+    
+    uint offset;
+    uint triangleCount;
+    
+    vec3 minValue;
+    vec3 maxValue;
+};
+
+struct Mesh {
+    mat4 transform;
+    mat4 inverseTransform;
+    
+    uint nodeOffset;
+    uint triangleOffset;
+    uint materialIndex;
+};
+
+struct Sphere {
+    mat4 transform;
+    mat4 inverseTransform;
+    
+    float radius;
+    uint materialIndex;
+};
+
+layout (binding = 0, rgba8) uniform writeonly image2D outputImage;
+layout (binding = 1, rgba8) uniform readonly image2D previousFrame;
+
+layout (binding = 2) uniform Parameters {
+    uint renderedFrames;
+    uint bounces;
+    uint raysPerPixel;
+    uint rngSeed;
+    ivec2 viewportSize;
+} parameters;
+
+layout (binding = 3) uniform Camera {
+    mat4 cameraMatrix;
+    vec3 position;
+    float aspectRatio;
+} camera;
+
+layout (std430, binding = 4) buffer Triangles {
+    uint size;
+    Triangle[] triangles;
+} triangles;
+
+layout (std430, binding = 5) buffer Materials {
+    uint size;
+    Material[] materials;
+} materials;
+
+layout (std430, binding = 6) buffer BVH {
+    uint size;
+    BVHNode[] nodes;
+} bvh;
+
+layout (std430, binding = 7) buffer MeshData {
+    uint size;
+    Mesh[] meshes;
+} meshData;
+
+layout (std430, binding = 8) buffer Spheres {
+    uint size;
+    Sphere[] spheres;
+} spheres;
+
+layout(binding = 9) uniform sampler2D textures[];
+
+float random(inout uint seed) {
+    seed = seed * 747796405 + 2891336453;
+    uint word = ((seed >> ((seed >> 28) + 4)) ^ seed) * 277803737;
+    return ((word >> 22) ^ word) / 4294967295.0;
+}
+
+vec3 randomVector(inout uint seed) {
+    return vec3(random(seed), random(seed), random(seed));
+}
+
+vec2 randomRayOffset(inout uint seed) {
+    return vec2(random(seed) - 0.5, random(seed) - 0.5);
+}
+
+vec3 getRandomDirection(vec3 normal, inout uint seed) {
+    vec3 randomOffset = (randomVector(seed) * 2.0 - 1.0);
+    randomOffset = normalize(normal + randomOffset);
+    
+    return dot(randomOffset, normal) < 0.0 ? -randomOffset : randomOffset;
+}
+
+struct Ray {
+    vec3 direction;
+    vec3 origin;
+};
+
+struct HitData {
+    float lambda;
+    bool hit;
+    
+    vec2 uv;
+    
+    vec3 normal;
+    vec3 position;
+    
+    uint materialIndex;
+};
+
+Ray Ray_create(vec2 screenPos, inout uint seed) {
+    Ray ray;
+    
+    ray.origin = camera.position;
+    ray.direction = normalize((camera.cameraMatrix * vec4(screenPos + randomRayOffset(seed) / parameters.viewportSize, 1.0, 1.0)).xyz);
+    
+    return ray;
+}
+
+vec3 Ray_getPosition(Ray ray, float lambda) {
+    return ray.origin + (ray.direction * lambda);
+}
+
+float Ray_collides(inout Ray ray, vec3 maxValue, vec3 minValue) {
+    vec3 maxValueLambdas = (maxValue - ray.origin) / ray.direction;
+    vec3 minValueLambdas = (minValue - ray.origin) / ray.direction;
+    
+    vec3 lambdaMins = min(maxValueLambdas, minValueLambdas);
+    vec3 lambdaMaxes = max(maxValueLambdas, minValueLambdas);
+    
+    float lambdaMin = max(max(lambdaMins.x, lambdaMins.y), lambdaMins.z);
+    float lambdaMax = min(min(lambdaMaxes.x, lambdaMaxes.y), lambdaMaxes.z);
+    
+    return lambdaMax >= lambdaMin && lambdaMax > 0 ? lambdaMin : INF;
+}
+
+HitData Ray_collides(Ray ray, Sphere sphere, uint sphereIndex) {
+    float a = dot(ray.direction, ray.direction);
+    float b = -2.0 * dot(ray.direction, -ray.origin);
+    float c = dot(ray.origin, ray.origin) - sphere.radius * sphere.radius;
+    
+    float discriminant = b*b - 4.0 * a * c;
+    
+    HitData data;
+    
+    if (discriminant < 0.0) {
+        data.hit = false;
+        return data;
+    }
+    
+    data.lambda = (-b - sqrt(discriminant)) / (2.0 * a);
+    data.hit = data.lambda > 0.0;
+    data.position = Ray_getPosition(ray, data.lambda);
+    data.normal = normalize((spheres.spheres[sphereIndex].transform * vec4(data.position, 0.0)).xyz);
+    
+    float theta = acos(data.position.y);
+    float phi = 2 * atan(-data.position.z, data.position.x) + PI;
+    
+    data.uv = vec2(phi / (2.0 * PI), theta / PI);
+    
+    return data;
+}
+
+HitData Ray_collides(Ray ray, Triangle triangle) {
+    vec3 edge1 = triangle.b - triangle.a;
+    vec3 edge2 = triangle.c - triangle.a;
+    vec3 normal = cross(edge1, edge2);
+    
+    vec3 dao = cross(ray.origin - triangle.a, ray.direction);
+    
+    float det = -dot(normal, ray.direction);
+    float inverseDet = 1.0 / det; //GLSL makes this go to infinity if 0 so don't need to check
+    
+    float u = inverseDet * dot(edge2, dao);
+    float v = -inverseDet * dot(edge1, dao);
+    float w = 1.0 - u - v;
+    
+    HitData data;
+
+    data.lambda = inverseDet * dot(ray.origin - triangle.a, normal);
+    data.hit = abs(det) > EPSILON && u >= 0.0 && v >= 0.0 && u + v <= 1.0 && data.lambda > EPSILON;
+    data.normal = -normalize(triangle.normalA * w + triangle.normalB * u + triangle.normalC * v);
+    data.uv = triangle.uvA * w + triangle.uvB * u + triangle.uvC * v;
+
+    return data;
+}
+
+
+vec3 Ray_getReflectedDirection(inout Ray ray, vec3 normal) {
+    return ray.direction - 2 * dot(ray.direction, normal) * normal;
+}
+
+//GPU doesn't do recursion well so it must be emulated with a stack
+void Ray_traverseBVH(inout Ray ray, inout HitData closest, uint meshIndex) {
+    uint stack[32];
+    
+    uint nodeOffset = meshData.meshes[meshIndex].nodeOffset;
+    uint triangleOffset = meshData.meshes[meshIndex].triangleOffset;
+    
+    stack[0] = nodeOffset;
+    uint stackPtr = 1;
+    
+    while (stackPtr > 0) {
+        BVHNode node = bvh.nodes[stack[--stackPtr]];
+        node.index += nodeOffset;
+        if (node.triangleCount > 0) {
+            for (uint i = triangleOffset; i < node.triangleCount + triangleOffset; i++) {
+                uint triangleIndex = i + node.offset;
+                HitData hit = Ray_collides(ray, triangles.triangles[triangleIndex]);
+                
+                if (hit.hit && hit.lambda < closest.lambda) {
+                    closest = hit;
+                    closest.normal = normalize((meshData.meshes[meshIndex].transform * vec4(closest.normal, 0.0)).xyz);
+                    closest.materialIndex = meshData.meshes[meshIndex].materialIndex;
+                }
+            }
+        }
+        else {
+            BVHNode nodeA = bvh.nodes[node.index];
+            BVHNode nodeB = bvh.nodes[node.index + 1];
+            
+            float lambdaA = Ray_collides(ray, nodeA.maxValue, nodeA.minValue);
+            float lambdaB = Ray_collides(ray, nodeB.maxValue, nodeB.minValue);
+            
+            bool aFurthest = lambdaA > lambdaB;
+            
+            uint closestNode = aFurthest ? node.index + 1 : node.index;
+            uint furthestNode = aFurthest ? node.index : node.index + 1;
+            
+            float closestDistance = aFurthest ? lambdaB : lambdaA;
+            float furthestDistance = aFurthest ? lambdaA : lambdaB;
+            
+            if (furthestDistance < closest.lambda) stack[stackPtr++] = furthestNode;
+            if (closestDistance < closest.lambda) stack[stackPtr++] = closestNode;
+        }
+    }
+}
+
+HitData Ray_trace(inout Ray ray) {
+    HitData closest;
+    closest.lambda = INF;
+    closest.hit = false;
+    
+    Ray localRay;
+    
+    for (uint i = 0; i < spheres.size; i++) {
+        localRay.origin = (spheres.spheres[i].inverseTransform * vec4(ray.origin, 1.0)).xyz;
+        localRay.direction = (spheres.spheres[i].inverseTransform * vec4(ray.direction, 0.0)).xyz;
+        
+        HitData hit = Ray_collides(localRay, spheres.spheres[i], i);
+        
+        if (hit.hit && hit.lambda < closest.lambda) {
+            closest = hit;
+            closest.materialIndex = spheres.spheres[i].materialIndex;
+        }
+    }
+    
+    for (uint i = 0; i < meshData.size; i++) {
+        localRay.origin = (meshData.meshes[i].inverseTransform * vec4(ray.origin, 1.0)).xyz;
+        localRay.direction = (meshData.meshes[i].inverseTransform * vec4(ray.direction, 0.0)).xyz;
+        
+        Ray_traverseBVH(localRay, closest, i);
+    }
+    
+    closest.position = Ray_getPosition(ray, closest.lambda);
+
+    return closest;
+}
+
+vec3 simulateRay(Ray ray, inout uint seed) {
+    vec3 colour = vec3(1.0, 1.0, 1.0);
+    vec3 luminosity = vec3(0.0, 0.0, 0.0);
+    
+    HitData data;
+
+    for (uint i = 0; i <= parameters.bounces; i++) {
+        HitData data = Ray_trace(ray);
+        
+        if (data.hit) {
+            Material material = materials.materials[data.materialIndex];
+            
+            float specular = float(material.specularProbability >= random(seed));
+            
+            vec3 randomDirection = getRandomDirection(data.normal, seed);
+            vec3 reflection = Ray_getReflectedDirection(ray, data.normal);
+            
+            ray.direction = mix(randomDirection, reflection, specular * (1.0 - material.roughness));
+            ray.origin = data.position;
+            
+            //since a . b = |a||b|cos A and |ray.direction| and |data.normal| = 1, ray.direction . data.normal = cos (Angle of reflection)
+            luminosity += material.emissiveColour * material.luminosity * colour * dot(ray.direction, data.normal);
+            colour *= material.textureIndex < 0 ? mix(material.colour, material.specularColour, specular) : mix(            texture(textures[material.textureIndex], data.uv).xyz * material.colour, material.specularColour, specular);
+            
+            if (random(seed) >= max(colour.r, max(colour.g, colour.b))) {
+                return luminosity;
+            }
+        }
+        else {
+            return luminosity /** colour*/ /*+ vec3(0.57647, 0.67451, 0.78039)*/;
+        }
+    }
+    
+    return luminosity;
+}
+
+void main() {
+    //Check that shader is not wrting to out of bounds memory
+    if (gl_GlobalInvocationID.x >= parameters.viewportSize.x || gl_GlobalInvocationID.y >= parameters.viewportSize.y) return;
+    
+    vec2 uv = gl_GlobalInvocationID.xy / vec2(parameters.viewportSize);
+    uv.y = 1.0 - uv.y;
+    uv -= 0.5;
+    
+    uv.x *= camera.aspectRatio;
+    
+    vec3 colour = vec3(0.0, 0.0, 0.0);
+    uint seed = uint(parameters.rngSeed + gl_GlobalInvocationID.y * parameters.viewportSize.x + gl_GlobalInvocationID.x);
+    
+    for (uint i = 0; i < parameters.raysPerPixel; i++) {
+        Ray ray = Ray_create(uv, seed);
+        colour += simulateRay(ray, seed);
+    }
+    
+    vec4 newColour = vec4(colour / float(parameters.raysPerPixel), 1.0);
+    vec4 oldColour = imageLoad(previousFrame, ivec2(gl_GlobalInvocationID.xy));
+    
+    float weight = 1.0 / (parameters.renderedFrames + 1);
+    imageStore(outputImage, ivec2(gl_GlobalInvocationID.xy), oldColour * (1.0 - weight) + newColour * weight);
+}
