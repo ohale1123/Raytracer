@@ -5,7 +5,7 @@
 int main(int argc, const char * argv[]) {
     Raytracer::RaytracingParameters parameters;
     
-    parameters.raysPerPixel = 5;
+    parameters.raysPerPixel = 1;
     parameters.bounces = 5;
     
     try {

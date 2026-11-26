@@ -441,6 +441,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				GCC_OPTIMIZATION_LEVEL = 3;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					IMGUI_IMPL_VULKAN_HAS_DYNAMIC_RENDERING,
 					GLFW_INCLUDE_VULKAN,

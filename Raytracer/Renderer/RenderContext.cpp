@@ -150,10 +150,14 @@ namespace Raytracer {
         instanceInfo.enabledExtensionCount = extensions.size();
         instanceInfo.ppEnabledExtensionNames = extensions.data();
         
+#ifdef DEBUG
         const char* layer = "VK_LAYER_KHRONOS_validation";
+        
+        std::cout << "Validation" << std::endl;
         
         instanceInfo.enabledLayerCount = 1;
         instanceInfo.ppEnabledLayerNames = &layer;
+#endif
         
         instanceInfo.flags = VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
         

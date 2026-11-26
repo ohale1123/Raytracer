@@ -439,8 +439,8 @@ namespace Raytracer {
         parameters = std::make_unique<Buffer>(VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, sizeof(RaytracingParameters));
         cameraBuffer = std::make_unique<Buffer>(VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, sizeof(CameraData));
 
-        currentFrame = std::make_unique<Texture2D>(VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, Application::get()->getRenderer().getWidth(), Application::get()->getRenderer().getHeight(), 4);
-        previousFrame = std::make_unique<Texture2D>(VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, Application::get()->getRenderer().getWidth(), Application::get()->getRenderer().getHeight(), 4);
+        currentFrame = std::make_unique<Texture2D>(VK_FORMAT_R32G32B32A32_SFLOAT, VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, Application::get()->getRenderer().getWidth(), Application::get()->getRenderer().getHeight(), 4);
+        previousFrame = std::make_unique<Texture2D>(VK_FORMAT_R32G32B32A32_SFLOAT, VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, Application::get()->getRenderer().getWidth(), Application::get()->getRenderer().getHeight(), 4);
         
         currentFrame->transitionLayout(VK_IMAGE_LAYOUT_GENERAL, 0, 0);
         previousFrame->transitionLayout(VK_IMAGE_LAYOUT_GENERAL, 0, 0);

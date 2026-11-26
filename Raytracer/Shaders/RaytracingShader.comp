@@ -1,6 +1,6 @@
 #version 460
 
-#define INF 1.0 / 0.0;
+#define INF 1.0 / 0.0
 #define EPSILON 1e-6
 
 #define PI 3.1415926535
@@ -62,8 +62,8 @@ struct Sphere {
     uint materialIndex;
 };
 
-layout (binding = 0, rgba8) uniform writeonly image2D outputImage;
-layout (binding = 1, rgba8) uniform readonly image2D previousFrame;
+layout (binding = 0, rgba32f) uniform writeonly image2D outputImage;
+layout (binding = 1, rgba32f) uniform readonly image2D previousFrame;
 
 layout (binding = 2) uniform Parameters {
     uint renderedFrames;
@@ -106,6 +106,12 @@ layout (std430, binding = 8) buffer Spheres {
 
 layout(binding = 9) uniform sampler2D textures[];
 
+uint pcgHash(uint v) {
+    uint s = v * 747796405u + 2891336453u;
+    uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
+    return (w >> 22u) ^ w;
+}
+
 float random(inout uint seed) {
     seed = seed * 747796405 + 2891336453;
     uint word = ((seed >> ((seed >> 28) + 4)) ^ seed) * 277803737;
@@ -120,11 +126,16 @@ vec2 randomRayOffset(inout uint seed) {
     return vec2(random(seed) - 0.5, random(seed) - 0.5);
 }
 
+vec3 randomUnitVector(inout uint seed) {
+    float z = random(seed) * 2.0 - 1.0;
+    float a = random(seed) * 2.0 * PI;
+    float r = sqrt(1.0 - z * z);
+    return vec3(r * cos(a), r * sin(a), z);
+}
+
 vec3 getRandomDirection(vec3 normal, inout uint seed) {
-    vec3 randomOffset = (randomVector(seed) * 2.0 - 1.0);
-    randomOffset = normalize(normal + randomOffset);
-    
-    return dot(randomOffset, normal) < 0.0 ? -randomOffset : randomOffset;
+    vec3 d = normal + randomUnitVector(seed);
+    return dot(d, d) < 1e-12 ? normal : normalize(d); // check for canceling dot product
 }
 
 struct Ray {
@@ -135,6 +146,7 @@ struct Ray {
 struct HitData {
     float lambda;
     bool hit;
+    bool isTriangle;
     
     vec2 uv;
     
@@ -142,6 +154,8 @@ struct HitData {
     vec3 position;
     
     uint materialIndex;
+    uint triangleIndex;
+    uint meshIndex;
 };
 
 Ray Ray_create(vec2 screenPos, inout uint seed) {
@@ -197,12 +211,13 @@ HitData Ray_collides(Ray ray, Sphere sphere, uint sphereIndex) {
     return data;
 }
 
-HitData Ray_collides(Ray ray, Triangle triangle) {
-    vec3 edge1 = triangle.b - triangle.a;
-    vec3 edge2 = triangle.c - triangle.a;
+//Avoid copies of large structs per triangle
+bool Ray_collides(Ray ray, vec3 a, vec3 b, vec3 c, float lambdaMax, out float lambda, out vec2 relative) {
+    vec3 edge1 = b - a;
+    vec3 edge2 = c - a;
     vec3 normal = cross(edge1, edge2);
     
-    vec3 dao = cross(ray.origin - triangle.a, ray.direction);
+    vec3 dao = cross(ray.origin - a, ray.direction);
     
     float det = -dot(normal, ray.direction);
     float inverseDet = 1.0 / det; //GLSL makes this go to infinity if 0 so don't need to check
@@ -211,16 +226,11 @@ HitData Ray_collides(Ray ray, Triangle triangle) {
     float v = -inverseDet * dot(edge1, dao);
     float w = 1.0 - u - v;
     
-    HitData data;
-
-    data.lambda = inverseDet * dot(ray.origin - triangle.a, normal);
-    data.hit = abs(det) > EPSILON && u >= 0.0 && v >= 0.0 && u + v <= 1.0 && data.lambda > EPSILON;
-    data.normal = -normalize(triangle.normalA * w + triangle.normalB * u + triangle.normalC * v);
-    data.uv = triangle.uvA * w + triangle.uvB * u + triangle.uvC * v;
-
-    return data;
+    relative = vec2(u, v);
+    
+    lambda = inverseDet * dot(ray.origin - a, normal);
+    return abs(det) > EPSILON && u >= 0.0 && v >= 0.0 && u + v <= 1.0 && lambda > EPSILON && lambda < lambdaMax;
 }
-
 
 vec3 Ray_getReflectedDirection(inout Ray ray, vec3 normal) {
     return ray.direction - 2 * dot(ray.direction, normal) * normal;
@@ -240,14 +250,20 @@ void Ray_traverseBVH(inout Ray ray, inout HitData closest, uint meshIndex) {
         BVHNode node = bvh.nodes[stack[--stackPtr]];
         node.index += nodeOffset;
         if (node.triangleCount > 0) {
+            HitData hit;
+            
+            float lambda;
+            vec2 relative;
+            
             for (uint i = triangleOffset; i < node.triangleCount + triangleOffset; i++) {
                 uint triangleIndex = i + node.offset;
-                HitData hit = Ray_collides(ray, triangles.triangles[triangleIndex]);
-                
-                if (hit.hit && hit.lambda < closest.lambda) {
-                    closest = hit;
-                    closest.normal = normalize((meshData.meshes[meshIndex].transform * vec4(closest.normal, 0.0)).xyz);
-                    closest.materialIndex = meshData.meshes[meshIndex].materialIndex;
+                if (Ray_collides(ray, triangles.triangles[triangleIndex].a, triangles.triangles[triangleIndex].b, triangles.triangles[triangleIndex].c, closest.lambda, lambda, relative)) {
+                    closest.lambda = lambda;
+                    closest.hit = true;
+                    closest.isTriangle = true;
+                    closest.uv = relative;
+                    closest.triangleIndex = triangleIndex;
+                    closest.meshIndex = meshIndex;
                 }
             }
         }
@@ -287,6 +303,7 @@ HitData Ray_trace(inout Ray ray) {
         
         if (hit.hit && hit.lambda < closest.lambda) {
             closest = hit;
+            closest.isTriangle = false;
             closest.materialIndex = spheres.spheres[i].materialIndex;
         }
     }
@@ -296,6 +313,16 @@ HitData Ray_trace(inout Ray ray) {
         localRay.direction = (meshData.meshes[i].inverseTransform * vec4(ray.direction, 0.0)).xyz;
         
         Ray_traverseBVH(localRay, closest, i);
+    }
+    
+    if (closest.hit && closest.isTriangle) {
+        Triangle triangle = triangles.triangles[closest.triangleIndex];
+        float u = closest.uv.x, v = closest.uv.y, w = 1.0 - u - v;
+
+        vec3 normal = -(triangle.normalA * w + triangle.normalB * u + triangle.normalC * v);
+        closest.normal = normalize((meshData.meshes[closest.meshIndex].transform * vec4(normal, 0.0)).xyz);
+        closest.uv = triangle.uvA * w + triangle.uvB * u + triangle.uvC * v;
+        closest.materialIndex = meshData.meshes[closest.meshIndex].materialIndex;
     }
     
     closest.position = Ray_getPosition(ray, closest.lambda);
@@ -324,12 +351,12 @@ vec3 simulateRay(Ray ray, inout uint seed) {
             ray.origin = data.position;
             
             //since a . b = |a||b|cos A and |ray.direction| and |data.normal| = 1, ray.direction . data.normal = cos (Angle of reflection)
-            luminosity += material.emissiveColour * material.luminosity * colour * dot(ray.direction, data.normal);
+            luminosity += material.emissiveColour * material.luminosity * colour;
             colour *= material.textureIndex < 0 ? mix(material.colour, material.specularColour, specular) : mix(            texture(textures[material.textureIndex], data.uv).xyz * material.colour, material.specularColour, specular);
             
-            if (random(seed) >= max(colour.r, max(colour.g, colour.b))) {
-                return luminosity;
-            }
+            float intensity = max(colour.r, max(colour.g, colour.b));
+            if (random(seed) >= intensity) break;
+            colour /= intensity;
         }
         else {
             return luminosity /** colour*/ /*+ vec3(0.57647, 0.67451, 0.78039)*/;
@@ -350,7 +377,8 @@ void main() {
     uv.x *= camera.aspectRatio;
     
     vec3 colour = vec3(0.0, 0.0, 0.0);
-    uint seed = uint(parameters.rngSeed + gl_GlobalInvocationID.y * parameters.viewportSize.x + gl_GlobalInvocationID.x);
+    uint pixelIndex = uint(parameters.rngSeed + gl_GlobalInvocationID.y * parameters.viewportSize.x + gl_GlobalInvocationID.x);
+    uint seed = pixelIndex ^ pcgHash(parameters.rngSeed);
     
     for (uint i = 0; i < parameters.raysPerPixel; i++) {
         Ray ray = Ray_create(uv, seed);

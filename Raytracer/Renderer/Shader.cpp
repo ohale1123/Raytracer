@@ -234,8 +234,10 @@ namespace Raytracer {
         
         layoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
         
+        VkDescriptorSetLayout descriptorSetLayout = VK_NULL_HANDLE;
+        
         if (layout->getDescriptorSet()) {
-            auto descriptorSetLayout = layout->getDescriptorSetLayout();
+            descriptorSetLayout = layout->getDescriptorSetLayout();
             
             layoutInfo.setLayoutCount = 1;
             layoutInfo.pSetLayouts = &descriptorSetLayout;
