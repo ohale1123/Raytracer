@@ -11,9 +11,13 @@ This project is a simple Monte Carlo ray tracer implemented in C++ and Vulkan. I
 
 # 👀 Examples
 
-![Can't load image from examples folder](Raytracer/Examples/5.png)
+<p align="left">
+  <img src="Raytracer/Examples/5.png" width="45%">
+</p>
 
-![Can't load image from examples folder](Raytracer/Examples/4.png)
+<p align="left">
+  <img src="Raytracer/Examples/4.png" width="45%">
+</p>
 
 For more images and scene files: see the examples folder
 
