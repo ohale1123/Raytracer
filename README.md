@@ -20,7 +20,7 @@ This project is a simple Monte Carlo path tracer implemented in C++ and Vulkan u
 
 For more images and scene files: see the examples folder
 
-# 🎮 Controls
+## 🎮 Controls
 
 | Input | Action |
 |--|--|
@@ -32,7 +32,7 @@ For more images and scene files: see the examples folder
 ## 📚 Requirements
 
   * C++ 20
-  * Vulkan 1.3 and MoltenVk (Mac) - Rendering
+  * Vulkan 1.3 and MoltenVK (Mac) - Rendering
   * GLFW - Inputs and windows
   * STB Image - loading and saving pngs
   * Dear ImGui - User interface
