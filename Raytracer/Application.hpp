@@ -21,6 +21,8 @@ namespace Raytracer {
         static void deinit();
         
         static Application* get() { return raytracer; }
+        static std::string getProjectDir();
+        
         
         Window& getWindow() { return window; }
         const Window& getWindow() const { return window; }

@@ -107,6 +107,16 @@ namespace Raytracer {
         raytracer = nullptr;
     }
 
+    std::string Application::getProjectDir() {
+        if (const char* env = std::getenv("PROJECT_DIR"))
+            return env;
+    #ifdef PROJECT_DIR_DEFAULT
+        return PROJECT_DIR_DEFAULT;
+    #else
+        return ".";
+    #endif
+    }
+
     void Application::resetScene() {
         scene.setRootNode(nullptr);
         scene.setRootNode(std::make_unique<SceneNode>());

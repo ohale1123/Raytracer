@@ -463,7 +463,7 @@ namespace Raytracer {
 
         layout->declareTextures(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 9, Material::maxTextureCount);
         
-        shader = std::make_unique<Shader>(std::move(layout), getenv("PROJECT_DIR") + std::string("/Shaders/RaytracingShader.spv"));
+        shader = std::make_unique<Shader>(std::move(layout), Application::getProjectDir() + "/Shaders/RaytracingShader.spv");
     }
 
     void Scene::setActiveShader(std::unique_ptr<Shader> currentShader) {
