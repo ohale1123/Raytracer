@@ -68,6 +68,11 @@
             value = "/Users/olliehale/VulkanSDK/1.3.283.0/macOS/share/vulkan/icd.d/MoltenVK_icd.json"
             isEnabled = "YES">
          </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "PROJECT_DIR"
+            value = "/Users/olliehale/Documents/Raytracer/Raytracer/Raytracer"
+            isEnabled = "YES">
+         </EnvironmentVariable>
       </EnvironmentVariables>
    </LaunchAction>
    <ProfileAction

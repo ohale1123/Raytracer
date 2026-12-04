@@ -10,7 +10,6 @@ int main(int argc, const char * argv[]) {
     
     try {
         auto raytracer = Raytracer::Application::init(parameters, 2000, 2000);
-        raytracer->loadScene("/Users/olliehale/Documents/Raytracer/Raytracer/Test.scene");
         raytracer->run();
     }
     //For development purposes mainly - errors that shouldn't happen (like renderer exceptions) are caught here
