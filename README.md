@@ -31,43 +31,42 @@ For more images and scene files: see the examples folder
 
 ## 📚 Requirements
 
-C++ 20
-Vulkan 1.3 and MoltenVk (Mac) - Rendering
-GLFW - Inputs and windows
-STB Image - loading and saving pngs
-Dear ImGui - User interface
+  * C++ 20
+  * Vulkan 1.3 and MoltenVk (Mac) - Rendering
+  * GLFW - Inputs and windows
+  * STB Image - loading and saving pngs
+  * Dear ImGui - User interface
+
 Tested on: macOS
 
 ## 🔨 How to run
 
-First clone the repo
+  * First clone the repo
 
 ```console
 git clone https://github.com/ohale1123/Raytracer.git
 ```
-
-If not on windows run:
+  * Install GLFW
+  * If not on windows run the following to set the `VULKAN_SDK` environment variable:
 
 ```console
 source ~/VulkanSDK/<version>/setup-env.sh
 ```
 
-To set the `VULKAN_SDK` environment variable.
-
-Build using build.cmake or alternately with an IDE of choice:
+  * Build using build.cmake or alternately with an IDE of choice:
 
 ```console
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
-To run the final executable:
+  * To run the final executable:
 
   ```console
   ./build/Raytracer
   ```
 
-  If using another build system make sure to set the PROJECT_DIR environment variable (for example on Mac):
+  * If using another build system make sure to set the `PROJECT_DIR` environment variable (for example on Mac):
   
   ```console
   export PROJECT_DIR=/path/to/Raytracer
