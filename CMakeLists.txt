@@ -24,10 +24,10 @@ set(IMGUI_SOURCES
 add_executable(Raytracer ${SOURCES} ${IMGUI_SOURCES})
 
 target_include_directories(Raytracer PRIVATE
-    Raytracer/src
+    Raytracer
     ${IMGUI_DIR}
+    ${STB_IMAGE}
     ${IMGUI_DIR}/backends
-    Raytracer/External/stb
 )
 
 target_link_libraries(Raytracer PRIVATE Vulkan::Vulkan glfw)
